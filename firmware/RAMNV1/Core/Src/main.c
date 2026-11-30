@@ -1875,7 +1875,7 @@ void RAMN_SendCANFunc(void *argument)
 #if defined(ENABLE_CDC)
 			if (RAMN_USB_Config.slcanOpened)
 			{
-				uint8_t slcanBuf[64];
+				static uint8_t slcanBuf[160];
 				uint8_t slcanIdx = 0;
 				uint8_t pSize = payloadSize;
 
@@ -2335,7 +2335,7 @@ void RAMN_DiagTXFunc(void *argument)
 								// Consider the transfer over and move to next request.
 								break;
 							}
-							osDelay((RAMN_UDS_ISOTPHandler.targetST > 0U) ? RAMN_UDS_ISOTPHandler.targetST : 1U);
+							osDelay(1U);
 						}
 					}
 
