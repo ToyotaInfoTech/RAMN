@@ -133,7 +133,7 @@
 // Enable PC interaction with ECU A over slcan and gs_usb.
 // Injects host-transmitted frames into ECU A's local RX stream buffer (for UDS, J1939, DBC)
 // and forwards ECU A's internal transmissions to the host PC over USB.
-#define ENABLE_ECUA_HOST_INTERACTION
+//#define ENABLE_ECUA_HOST_INTERACTION
 
 // Define this flag to enable the USB debugging module.
 // Note that it also needs to be activated by a slcan command, or by setting RAMN_DEBUG_ENABLE in ramn_debug.c to True.
