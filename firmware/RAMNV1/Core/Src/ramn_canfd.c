@@ -583,7 +583,8 @@ RAMN_Result_t RAMN_FDCAN_InjectHostRxMessage(const FDCAN_TxHeaderTypeDef* txHead
 	rxHeader.IsFilterMatchingFrame = RAMN_CAN_ORIGIN_HOST;
 
 	dlc = DLCtoUINT8(rxHeader.DataLength);
-	if (rxHeader.RxFrameType == FDCAN_REMOTE_FRAME) dlc = 0U;
+	// Don't delete payload here as buffer will be filled and needs to be emptied
+	//if (rxHeader.RxFrameType == FDCAN_REMOTE_FRAME) dlc = 0U;
 	messageSize = sizeof(rxHeader) + dlc;
 
 	taskENTER_CRITICAL();
