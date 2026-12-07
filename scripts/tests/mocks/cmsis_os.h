@@ -8,6 +8,7 @@ typedef void* osThreadId_t;
 
 void osDelay(uint32_t ticks);
 uint32_t xTaskNotifyGive(osThreadId_t task);
+void vTaskDelete(void* handle);
 
 // Stub for RAMN_TaskDelay
 void RAMN_TaskDelay(uint32_t ticks);

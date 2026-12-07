@@ -12,4 +12,6 @@
 #include "cmsis_os.h"
 #include "stream_buffer.h"
 
+uint32_t RAMN_RNG_Pop32(void);
+
 #endif
