@@ -147,8 +147,8 @@ If you increase this value, it will be easier for the user to experiment with UD
 
 .. _ecua_transport_selection:
 
-ECUA Command Transport Selection (USB CDC XOR LPUART1)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ECU A Command Transport Selection (USB CDC XOR LPUART1)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ECU A supports two mutually exclusive serial command transports for the CLI and sLCAN interfaces.
 Exactly one must be selected at compile time in ``ramn_config.h``:
@@ -166,6 +166,10 @@ Defining both transports simultaneously will trigger a compile-time error.
 - When LPUART1 is selected, USB is not initialized and the USB-only features listed above are not available. The LPUART1 build expects an external UART host connected to the LPUART1 pins.
 - All other CLI and sLCAN commands (CAN send/receive, UDS over slcan, screen control, etc.) work identically on both transports.
 - Simultaneous USB + UART command mode is **not supported**. Only one command transport can be active at a time.
+
+``ENABLE_ECUA_HOST_INTERACTION`` specifies if ECU A should process the CAN messages it receives from the USB or LPUART interface as if they were received from its physical CAN interface.
+For example, if you use the USB interface to send a UDS command to ECU A's ID (0x7e0), ECU A never receives that command on its own CAN interface (since it acts as a forwarder and only transmits them).
+When ``ENABLE_ECUA_HOST_INTERACTION`` is enabled, ECU A will internally forward the message to its CAN RX buffer so that it also receives it itself (so it acts physically as a transmitter, but virtually as a receiver too).
 
 **Build examples:**
 

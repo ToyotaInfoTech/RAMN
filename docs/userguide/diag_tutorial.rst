@@ -30,8 +30,6 @@ RAMN ECUs support many UDS services. They use the following ISO-TP CAN IDs for t
 - ECU D uses **0x7e3** to receive commands and **0x7eb** to transmit answers.
 - All ECUs use **0x7df** to receive commands with functional addressing (command broadcast).
 
-ECU A will not answer your UDS requests over CAN if you are using it as a USB to CAN adapter; you should use the USB serial interface instead.
-
 You can check what standard services are supported by ECUs by looking at the `ramn_uds.c source code file <https://github.com/ToyotaInfoTech/RAMN/blob/main/firmware/RAMNV1/Core/Src/ramn_uds.c>`_:
 
 - Service 0x10 (DIAGNOSTIC SESSION CONTROL)
