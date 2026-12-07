@@ -1,6 +1,7 @@
 # PAST CTFs DATA
 
 This folder contains data to replay past CTFs that used RAMN as a platform for some of their challenges.
+Some CTF firmware files may be old and miss some features added later (e.g., the ability for ECU A to display messages it sent itself on its screen).
 
 Write-ups are available in [RAMN's documentation](https://ramn.readthedocs.io/en/latest/ctf_writeups.html). 
 
