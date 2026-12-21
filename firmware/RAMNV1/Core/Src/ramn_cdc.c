@@ -1073,7 +1073,7 @@ RAMN_Bool_t RAMN_CDC_ProcessSLCANBuffer(uint8_t* USBRxBuffer, uint32_t commandLe
 	{
 		// Prefix to announce FD CAN Frames
 		CANTxHeader.FDFormat = FDCAN_FD_CAN;
-		if (USBRxBuffer[1U] == '0') CANTxHeader.BitRateSwitch = FDCAN_BRS_OFF;
+		if (USBRxBuffer[0U] == '0') CANTxHeader.BitRateSwitch = FDCAN_BRS_OFF;
 		else CANTxHeader.BitRateSwitch = FDCAN_BRS_ON;
 		offset = 1U;
 	}
