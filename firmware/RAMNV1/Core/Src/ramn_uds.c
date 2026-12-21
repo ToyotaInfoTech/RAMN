@@ -1305,9 +1305,10 @@ static void RAMN_UDS_RoutineControl(uint8_t* data, uint16_t size)
 		case 0x0205: // Fixed Echo with specified size (Full Buffer)
 			if (size == 6U)
 			{
-				uint16_t memsize = (uint16_t)(data[4] << 8) + data[5];
-				if (memsize > 0xFFB) {
-					RAMN_UDS_FormatNegativeResponse(data,UDS_NRC_ROOR);
+				uint16_t memsize = ((uint16_t)data[4] << 8) | data[5];
+				if (memsize < 4U || memsize > 0xFFB)
+				{
+					RAMN_UDS_FormatNegativeResponse(data, UDS_NRC_ROOR);
 				}
 				else
 				{
@@ -1315,7 +1316,7 @@ static void RAMN_UDS_RoutineControl(uint8_t* data, uint16_t size)
 					uds_answerData[1] = data[1];
 					uds_answerData[2] = data[2];
 					uds_answerData[3] = data[3];
-					for (uint16_t i = 0; i < memsize-4;i++)
+					for (uint16_t i = 0; i < (uint16_t)(memsize - 4U); i++)
 					{
 						uds_answerData[4+i] = (uint8_t)(i&0xFF);
 					}
